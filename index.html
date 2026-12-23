@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Neon Breach — A Cyber-Deck Roguelike</title>
+<style>
+  :root {
+    --bg: #07041a;
+    --bg2: #120a2e;
+    --panel: rgba(18, 12, 44, 0.78);
+    --line: rgba(140, 120, 255, 0.24);
+    --pink: #ff3b81;
+    --cyan: #2ee6ff;
+    --amber: #ffd23f;
+    --violet: #a56eff;
+    --ink: #f4f1ff;
+    --muted: #a9a6c9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .bg-wrap { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(720px 480px at 86% 4%, rgba(255, 59, 129, 0.20), transparent 65%),
+      radial-gradient(640px 460px at 8% 36%, rgba(46, 230, 255, 0.15), transparent 65%),
+      radial-gradient(820px 520px at 50% 86%, rgba(165, 110, 255, 0.18), transparent 68%),
+      linear-gradient(180deg, #07041a 0%, #150a34 50%, #08051c 100%);
+  }
+  .grid-wrap { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.45;
+    background-image:
+      linear-gradient(rgba(46, 230, 255, 0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 59, 129, 0.10) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 72%, transparent 100%);
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+  header.site { position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 4, 26, 0.82); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; gap: 18px; min-height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink); }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  nav.top { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; letter-spacing: 0.06em; }
+  nav.top a { color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  nav.top a:hover { color: var(--cyan); text-decoration: none; }
+  .hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 42px; align-items: center; padding: 78px 22px 54px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan); }
+  .kicker::before { content: ""; width: 28px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+  h1.title { margin: 16px 0 10px; font-size: clamp(48px, 8vw, 92px); line-height: 0.95; letter-spacing: 0.02em; font-weight: 900;
+    background: linear-gradient(100deg, #ffffff 8%, #ffd8ea 38%, #ff3b81 68%, #2ee6ff 108%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255, 59, 129, 0.32)); }
+  .subtitle { margin: 0 0 14px; font-size: clamp(17px, 2.2vw, 22px); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+  .lede { margin: 0 0 24px; max-width: 560px; color: #d6d2f0; font-size: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); background: rgba(18, 12, 44, 0.72); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #dcd8f7; }
+  .chips li.p { border-color: rgba(255, 59, 129, 0.6); color: #ffb2cf; }
+  .chips li.c { border-color: rgba(46, 230, 255, 0.55); color: #b6f5ff; }
+  .chips li.a { border-color: rgba(255, 210, 63, 0.55); color: #ffe89e; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; border: 1px solid var(--pink); }
+  .btn.primary { background: linear-gradient(135deg, #ff3b81, #b44cff); color: #fff; box-shadow: 0 0 28px rgba(255, 59, 129, 0.32); }
+  .btn.ghost { color: var(--cyan); border-color: rgba(46, 230, 255, 0.55); background: rgba(46, 230, 255, 0.06); }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .hero-art { position: relative; }
+  .hero-art::before { content: ""; position: absolute; inset: -10% -6%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 59, 129, 0.22), rgba(46, 230, 255, 0.08) 50%, transparent 70%); filter: blur(18px); }
+  .hero-art img { position: relative; width: 100%; height: auto; display: block; border-radius: 26px; border: 2px solid rgba(255, 59, 129, 0.65);
+    box-shadow: 0 0 0 1px rgba(46, 230, 255, 0.35), 0 26px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 59, 129, 0.22); }
+  section { padding: 56px 0; }
+  .section-head { margin-bottom: 26px; }
+  .section-head .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink); }
+  h2 { margin: 8px 0 8px; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: 0.01em; font-weight: 900; }
+  .section-head p { margin: 0; color: var(--muted); max-width: 760px; font-size: 16px; }
+  .panel { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); }
+  .loop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .loop .panel h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: 0.03em; }
+  .loop .panel p { margin: 0; color: #cfcbea; font-size: 15px; }
+  .loop .panel.rsite { border-color: rgba(255, 59, 129, 0.55); }
+  .loop .panel.csite { border-color: rgba(46, 230, 255, 0.5); }
+  .loop .panel.asite { border-color: rgba(255, 210, 63, 0.5); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; }
+  .tag.r { color: #10030a; background: var(--pink); }
+  .tag.c { color: #041018; background: var(--cyan); }
+  .tag.a { color: #171000; background: var(--amber); }
+  .chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .chain .step { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: rgba(9, 6, 28, 0.7); text-align: center; }
+  .chain .step b { display: block; font-size: 26px; color: var(--pink); letter-spacing: 0.02em; }
+  .chain .step span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gallery figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 59, 129, 0.35); background: #0b0624; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35); }
+  .gallery img { display: block; width: 100%; height: auto; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .features .panel h3 { margin: 0 0 6px; font-size: 17px; color: var(--cyan); letter-spacing: 0.04em; text-transform: uppercase; }
+  .features .panel p { margin: 0; color: #cfcbea; font-size: 15px; }
+  .features .panel:nth-child(3n+2) h3 { color: var(--pink); }
+  .features .panel:nth-child(3n) h3 { color: var(--amber); }
+  .operators { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .op { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 20px; }
+  .op .badge { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+  .op:nth-child(1) .badge { background: rgba(46, 230, 255, 0.14); color: var(--cyan); border: 1px solid rgba(46, 230, 255, 0.5); }
+  .op:nth-child(2) .badge { background: rgba(255, 59, 129, 0.14); color: var(--pink); border: 1px solid rgba(255, 59, 129, 0.5); }
+  .op:nth-child(3) .badge { background: rgba(255, 210, 63, 0.14); color: var(--amber); border: 1px solid rgba(255, 210, 63, 0.5); }
+  .op h3 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.06em; }
+  .op .role { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+  .op p { margin: 0; color: #cfcbea; font-size: 15px; }
+  .final { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .final h2 { margin-bottom: 6px; }
+  .final p { margin: 0; color: var(--muted); }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; justify-content: space-between; }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: 16px; }
+  footer.site a { color: #cfcbea; font-weight: 700; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
+    .hero-art { max-width: 460px; margin: 0 auto; }
+    .loop, .features, .operators { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .final { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .loop, .features, .operators, .gallery { grid-template-columns: 1fr; }
+    .chain { grid-template-columns: repeat(2, 1fr); }
+    nav.top { gap: 4px 12px; font-size: 12px; }
+    header.site .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .gallery { max-width: 420px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div>
+<div class="grid-wrap"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="Neon Breach icon">NEON BREACH</a>
+    <nav class="top" aria-label="Primary">
+      <a href="#how-to">How to play</a>
+      <a href="#gallery">Screens</a>
+      <a href="#operators">Operators</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="top">
+    <div>
+      <span class="kicker">Aurora-9 // Unauthorized Access</span>
+      <h1 class="title">NEON<br>BREACH</h1>
+      <p class="subtitle">A Cyber-Deck Roguelike</p>
+      <p class="lede">Penetrate the Aurora-9 arcology. Chain colours, stack SYNC multipliers and build a lethal protocol deck across three acts, twelve encounters and three escalating bosses. Every breach is a fresh run.</p>
+      <ul class="chips">
+        <li class="p">41 Protocols</li>
+        <li class="c">3 Operators</li>
+        <li class="a">3 Acts · 12 Battles</li>
+        <li>Daily Breach</li>
+        <li>Threat Levels</li>
+        <li>Offline</li>
+        <li>No Ads</li>
+        <li>No IAP</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="#how-to">Learn the breach</a>
+        <a class="btn ghost" href="#gallery">See the screens</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="store/iphone-01.png" alt="Neon Breach title screen with neon hexagon emblem" width="1320" height="2868">
+    </div>
+  </section>
+
+  <section class="wrap" id="how-to">
+    <div class="section-head">
+      <div class="eyebrow">The SYNC LINK system</div>
+      <h2>Chain colours. Double everything.</h2>
+      <p>Every protocol belongs to one of three colour families. Playing cards of the same colour builds your SYNC link — up to four links. Damage and Block are both multiplied by the chain, and switching colour resets it to x1.00. Plan your hand like a sequence, not a pile.</p>
+    </div>
+    <div class="loop">
+      <div class="panel rsite">
+        <span class="tag r">Breach · R</span>
+        <h3>Open the wound</h3>
+        <p>Attack protocols that stack damage, apply Vulnerable and finish what the chain starts. Red is the fastest way to turn a x2.00 link into a dead ICE node.</p>
+      </div>
+      <div class="panel csite">
+        <span class="tag c">Veil · C</span>
+        <h3>Hold the line</h3>
+        <p>Veil protocols generate Block, draw cards and weaken incoming attacks. Cyan keeps you alive long enough to build the next colour chain.</p>
+      </div>
+      <div class="panel asite">
+        <span class="tag a">Flux · A</span>
+        <h3>Bend the tempo</h3>
+        <p>Flux protocols restore energy, trigger bonus draws and convert stored charge into explosive turns. Amber decides how many cards you get to play.</p>
+      </div>
+    </div>
+    <div class="chain" aria-label="SYNC LINK multiplier table">
+      <div class="step"><b>x1.00</b><span>1 link</span></div>
+      <div class="step"><b>x1.25</b><span>2 links</span></div>
+      <div class="step"><b>x1.50</b><span>3 links</span></div>
+      <div class="step"><b>x2.00</b><span>4 links · max</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="gallery">
+    <div class="section-head">
+      <div class="eyebrow">Captured on device</div>
+      <h2>Eight frames from the breach</h2>
+      <p>From the title screen to the Archon boss fight: choose a ghost, read enemy intents, chain protocols, draft rewards, recover modules and root the core.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="store/iphone-01.png" alt="Title screen" loading="lazy"></figure>
+      <figure><img src="store/iphone-02.png" alt="Operator select" loading="lazy"></figure>
+      <figure><img src="store/iphone-03.png" alt="Route map" loading="lazy"></figure>
+      <figure><img src="store/iphone-04.png" alt="SYNC link combat" loading="lazy"></figure>
+      <figure><img src="store/iphone-05.png" alt="Boss combat" loading="lazy"></figure>
+      <figure><img src="store/iphone-06.png" alt="Protocol reward" loading="lazy"></figure>
+      <figure><img src="store/iphone-07.png" alt="Recover a module" loading="lazy"></figure>
+      <figure><img src="store/iphone-08.png" alt="Victory screen" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="section-head">
+      <div class="eyebrow">Built for repeat runs</div>
+      <h2>Twelve fights. Every path different.</h2>
+      <p>Three acts, four nodes each: two normal encounters, one elite and a boss. Rewards, relics, routes and safehouse choices are rolled from your run seed, so no two breaches play the same.</p>
+    </div>
+    <div class="features">
+      <div class="panel">
+        <h3>41 Protocols</h3>
+        <p>Starter, common, uncommon and rare cards across Breach, Veil and Flux. Every card has a real upgrade, and every upgrade changes its numbers.</p>
+      </div>
+      <div class="panel">
+        <h3>16 ICE Threats</h3>
+        <p>Probes, drones and runners escalate into elite frames and three bosses: Warden, Oracle and Archon. Each one cycles distinct intents you can read before acting.</p>
+      </div>
+      <div class="panel">
+        <h3>11 Relic Modules</h3>
+        <p>Recover permanent run modules from elites and bosses. Extra energy, stronger links, healing, thorns or extra credits — every drop rewrites your plan.</p>
+      </div>
+      <div class="panel">
+        <h3>Safehouse Choice</h3>
+        <p>After Acts I and II, pick one: patch 25% HP, salvage credits, or permanently upgrade a protocol. The safehouse is where a fragile run becomes a build.</p>
+      </div>
+      <div class="panel">
+        <h3>Daily Breach</h3>
+        <p>The same date gives every player the same seed, route, encounters and rewards. Chase your personal best and build a daily streak, offline.</p>
+      </div>
+      <div class="panel">
+        <h3>Threat &amp; Mastery</h3>
+        <p>Clear a run to unlock Threat levels. Each level adds 16% enemy HP and +1 enemy damage, pushing your chain discipline to the limit.</p>
+      </div>
+      <div class="panel">
+        <h3>Accessibility &amp; Control</h3>
+        <p>High Contrast, Larger Text, Reduce Motion and Sound toggles are built in. Reset All Progress in Settings wipes all local data instantly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="operators">
+    <div class="section-head">
+      <div class="eyebrow">Choose your ghost</div>
+      <h2>Three operators, three rhythms</h2>
+      <p>Mira unlocks after your first completed run. Hex unlocks after your first victory. Each operator starts with a different 10-card deck and a passive that changes how the first turn feels.</p>
+    </div>
+    <div class="operators">
+      <div class="op">
+        <div class="badge">V</div>
+        <h3>VEX</h3>
+        <div class="role">Switchblade · 72 HP</div>
+        <p>Draw +1 card on your first turn. Starts with Spike, Firewall and Overclock: the cleanest introduction to red-chain pressure.</p>
+      </div>
+      <div class="op">
+        <div class="badge">M</div>
+        <h3>MIRA</h3>
+        <div class="role">Chain Artist · 64 HP</div>
+        <p>Begin every combat with +2 Amplify. Starts with Flow and a lower health pool — a sharper, combo-minded shell.</p>
+      </div>
+      <div class="op">
+        <div class="badge">H</div>
+        <h3>HEX</h3>
+        <div class="role">Firewall Saint · 62 HP</div>
+        <p>Begin every combat by burning the enemy for 4 damage over 3 turns. Starts with Arc and Spark for a slower, suffocating clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="privacy">
+    <div class="section-head">
+      <div class="eyebrow">Privacy by design</div>
+      <h2>Your device. Your save. Nothing leaves it.</h2>
+      <p>Neon Breach is a premium offline single-player game. No account, no analytics, no advertising, no in-app purchases and no network connection are required. App Store privacy: Data Not Collected.</p>
+      <p><a href="privacy.html">Read the full privacy policy</a> · <a href="support.html">Visit support</a></p>
+    </div>
+    <div class="final panel">
+      <div>
+        <h2>Ready to root the core?</h2>
+        <p>Buy once on the App Store. Play anywhere, forever, offline.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="support.html">Support &amp; FAQ</a>
+        <a class="btn ghost" href="privacy.html">Privacy policy</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 NEON BREACH · iPhone &amp; iPad · Offline · No ads · No IAP</div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

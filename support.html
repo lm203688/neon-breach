@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support — Neon Breach</title>
+<style>
+  :root { --bg:#07041a; --panel:rgba(18,12,44,.78); --line:rgba(140,120,255,.24); --pink:#ff3b81; --cyan:#2ee6ff; --amber:#ffd23f; --ink:#f4f1ff; --muted:#a9a6c9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#07041a; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.68; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0; z-index:-2; background:radial-gradient(700px 460px at 88% 2%,rgba(255,59,129,.20),transparent 65%),radial-gradient(620px 440px at 6% 34%,rgba(46,230,255,.14),transparent 65%),linear-gradient(180deg,#07041a,#140a32 55%,#08051c); }
+  a { color:var(--cyan); }
+  .wrap { max-width:920px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(7,4,26,.84); backdrop-filter:blur(12px); position:sticky; top:0; z-index:5; }
+  header .wrap { display:flex; align-items:center; gap:16px; min-height:60px; }
+  .brand { font-weight:900; letter-spacing:.1em; color:var(--ink); text-decoration:none; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:13px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+  header nav a { color:var(--muted); text-decoration:none; }
+  header nav a:hover { color:var(--cyan); }
+  main { padding:54px 0 70px; }
+  .eyebrow { font-size:12px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--pink); }
+  h1 { margin:8px 0 8px; font-size:clamp(36px,6vw,58px); line-height:1.05; }
+  .lede { color:var(--muted); margin:0 0 26px; max-width:700px; }
+  h2 { margin:36px 0 14px; font-size:24px; letter-spacing:.02em; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:20px 22px; margin-bottom:14px; }
+  .panel h3 { margin:0 0 8px; font-size:18px; color:var(--cyan); }
+  .panel p { margin:0 0 8px; color:#d2ceec; }
+  .panel p:last-child { margin-bottom:0; }
+  ul { margin:8px 0 0; padding-left:20px; color:#d2ceec; }
+  li { margin-bottom:7px; }
+  .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .step { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:18px 20px; }
+  .step .n { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:rgba(255,59,129,.16); color:var(--pink); font-weight:900; margin-bottom:8px; border:1px solid rgba(255,59,129,.45); }
+  .step h3 { margin:0 0 6px; font-size:17px; }
+  .step p { margin:0; color:#cfcbea; font-size:15px; }
+  .rule { border-left:3px solid var(--pink); padding:10px 16px; background:rgba(255,59,129,.06); border-radius:0 10px 10px 0; margin:12px 0; color:#ffd6e6; }
+  .rule.c { border-color:var(--cyan); background:rgba(46,230,255,.06); color:#c9f7ff; }
+  .rule.a { border-color:var(--amber); background:rgba(255,210,63,.06); color:#ffedb4; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:rgba(255,255,255,.07); padding:1px 6px; border-radius:5px; font-size:.92em; }
+  .contact { border-color:rgba(255,210,63,.45); }
+  .contact a { color:var(--amber); font-weight:700; }
+  footer { border-top:1px solid var(--line); padding:24px 0 36px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 20px; justify-content:space-between; }
+  footer a { color:#cfcbea; font-weight:700; }
+  @media (max-width:680px) { .steps { grid-template-columns:1fr; } header .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } header nav { margin-left:0; gap:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">NEON BREACH</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="eyebrow">Neon Breach · Player Support</div>
+    <h1>How can we help?</h1>
+    <p class="lede">Everything you need to know about breaching Aurora-9, from your first SYNC chain to Threat 4 and Daily Breach streaks. The game is fully offline; no account is needed.</p>
+
+    <h2 id="basics">Quick start</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Pick a ghost</h3>
+        <p>Start with <strong>VEX</strong>. Vex has 72 HP and draws one extra card on the first turn, making it the easiest operator for learning the colour chain. Mira and Hex unlock through play.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Read the intent</h3>
+        <p>Every ICE enemy shows its next move above its body: how much it will attack for, whether it will Block, Weaken or apply Burn. Plan your Block before you spend energy on damage.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Chain one colour</h3>
+        <p>Playing a card sets the SYNC colour. Playing another card of the <em>same</em> colour raises the multiplier. Switching colour resets it to x1.00. Try to play two or three cards of one colour in a row.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h3>Take a reward</h3>
+        <p>After each fight choose one of three protocols, or skip to keep your deck lean. Elites and bosses also drop a choice of two permanent modules.</p>
+      </div>
+    </div>
+
+    <h2 id="sync">SYNC LINK explained</h2>
+    <div class="panel">
+      <h3>Colour chain and multipliers</h3>
+      <p>Each protocol carries one colour family. The first card sets the chain at one link. Each following card of the same colour adds one link, up to four:</p>
+      <ul>
+        <li><strong>1 link — x1.00</strong>: base damage and Block.</li>
+        <li><strong>2 links — x1.25</strong>: +25% damage and Block.</li>
+        <li><strong>3 links — x1.50</strong>: +50% damage and Block.</li>
+        <li><strong>4 links — x2.00</strong>: double damage and Block; the chain is at maximum.</li>
+      </ul>
+      <p>Playing a card of a different colour immediately resets the chain to x1.00. The multiplier applies to the card's damage and to the Block it grants. Some rare cards and modules raise the multiplier further.</p>
+      <div class="rule">Breach · Red — attacks, Vulnerable and high damage. Play red cards back-to-back to finish a fight before it can hit back.</div>
+      <div class="rule c">Veil · Cyan — Block, card draw and Weaken. Cyan chains let you survive a big incoming turn while digging for your next red card.</div>
+      <div class="rule a">Flux · Amber — energy, extra draws and tempo. Amber chains can refill your energy mid-turn and extend a chain you have already started.</div>
+    </div>
+
+    <h2 id="status">Status effects</h2>
+    <div class="panel">
+      <h3>What the icons mean</h3>
+      <ul>
+        <li><strong>Block</strong> — absorbs incoming damage. Your Block is cleared at the start of your next turn.</li>
+        <li><strong>Vulnerable</strong> — the target takes 50% more damage from attacks while Vulnerable.</li>
+        <li><strong>Weaken</strong> — the target deals 25% less attack damage while Weakened.</li>
+        <li><strong>Burn X (Y)</strong> — deals X damage each turn for Y turns and ignores Block. Enemy Burn ticks before the enemy acts and can stop its attack; your Burn ticks at the end of your turn.</li>
+        <li><strong>Amplify (AMP)</strong> — adds bonus damage to each attack hit.</li>
+        <li><strong>Exhaust</strong> — the card is removed from this combat after being played.</li>
+        <li><strong>Power</strong> — the effect lasts for the rest of the combat.</li>
+      </ul>
+    </div>
+
+    <h2 id="progression">Runs, safehouse and unlocks</h2>
+    <div class="panel">
+      <h3>How a run is structured</h3>
+      <p>Each run has three acts. Every act has four nodes: two normal encounters, one elite and one boss, for twelve battles total. Between Acts I and II and again between Acts II and III you enter a <strong>safehouse</strong> and choose exactly one option:</p>
+      <ul>
+        <li><strong>Patch Shell</strong> — restore 25% of your max HP.</li>
+        <li><strong>Salvage Cache</strong> — gain 35 credits toward your final score.</li>
+        <li><strong>Upgrade a Protocol</strong> — permanently upgrade one card in your deck for this run. Already upgraded cards are dimmed and cannot be chosen again.</li>
+      </ul>
+      <p><strong>Mira</strong> unlocks after completing any run (win or lose). <strong>Hex</strong> unlocks after winning a run, which also opens <strong>Threat</strong> levels. Each Threat level adds 16% enemy HP and +1 enemy damage, up to Threat 4.</p>
+    </div>
+
+    <h2 id="daily">Daily Breach</h2>
+    <div class="panel">
+      <h3>One seed per day, same for everyone</h3>
+      <p>Daily Breach fixes the operator (Vex), the seed and the route for the current calendar date, so every player faces the same encounters and rewards on the same day. Your best Daily score and current streak are saved locally. A missed day resets the streak.</p>
+    </div>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="panel">
+      <h3>I changed my mind after picking a card or module. Can I undo it?</h3>
+      <p>No. During a run, card rewards and module choices are final. If a choice makes a run unwinnable, use <strong>EXIT</strong> in combat or <strong>ABANDON RUN</strong> to end the run and start fresh. Your meta unlocks and best score remain saved.</p>
+    </div>
+    <div class="panel">
+      <h3>My run ended and I lost my deck. What is kept?</h3>
+      <p>Each run starts a fresh deck, but your operator unlocks, best score, best act, best Threat, Daily results and settings are kept on your device. On the defeat screen, choose <strong>RE-ENTER</strong> for a new run or <strong>TITLE</strong> to return to the main menu.</p>
+    </div>
+    <div class="panel">
+      <h3>Why did my chain multiplier reset to x1.00?</h3>
+      <p>The chain only continues when you play another card of the same colour. Playing a different colour, or starting a new turn with no chain card played, breaks the sequence. Cards with a colourless cost still belong to a colour family — check the rim colour and the badge in the top corner of each card.</p>
+    </div>
+    <div class="panel">
+      <h3>How do I reset all progress?</h3>
+      <p>From the title screen open <strong>Settings</strong>, tap <strong>RESET ALL PROGRESS</strong> and confirm. This permanently erases operators, records, Daily streak, Threat progress and settings from this device. It cannot be undone. There is no cloud save.</p>
+    </div>
+    <div class="panel">
+      <h3>Accessibility and display options</h3>
+      <p>Settings includes <strong>High Contrast</strong> (brighter outlines and card rims), <strong>Larger Text</strong> (bigger card and rules text), <strong>Reduce Motion</strong> (damps background and hologram animation) and <strong>Sound</strong> on/off. All four options apply immediately and are saved locally.</p>
+    </div>
+    <div class="panel">
+      <h3>Does the game need internet or an account?</h3>
+      <p>No. Neon Breach is fully offline. There are no accounts, no ads, no in-app purchases, no analytics and no tracking. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+    </div>
+    <div class="panel">
+      <h3>I found a bug or have feedback</h3>
+      <p>Please include your device model, iOS version, operator, act and a short description of what happened. If a screenshot is possible, attach it. We read every message.</p>
+    </div>
+
+    <div class="panel contact" id="contact">
+      <h2 style="margin:0 0 8px;font-size:20px;">Contact support</h2>
+      <p>Email <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>. We usually reply within a few business days. Please do not send passwords or payment details.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 NEON BREACH · Offline · No ads · No IAP</div>
+    <div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+</body>
+</html>
